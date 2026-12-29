@@ -15,8 +15,10 @@ def run_agent(question: str) -> str:
         temperature=0.3,
     )
     prompt = ChatPromptTemplate.from_messages([
-        ("system", "Você é um assistente técnico objetivo e direto."),
-        ("human", "{question}"),
+        #("system", "Você é um assistente técnico objetivo e direto."),
+        #("human", "{question}"),
+        ("system", load_prompt("system.txt")),
+        ("human", load_prompt("human.txt")),
     ])
     chain = prompt | llm
     return chain.invoke({"question": question}).content

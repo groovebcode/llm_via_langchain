@@ -1,0 +1,5 @@
+Descrição da vaga:
+{job_description}
+
+Resumo do candidato (opcional):
+{candidate_profile}
